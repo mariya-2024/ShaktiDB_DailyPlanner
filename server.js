@@ -1,9 +1,9 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const pool = require("./config/db");
-
-
+const verifyToken = require("./middleware/authMiddleware");
 const authRoutes=require("./routes/authRoutes");
+const plannerRoutes=require("./routes/plannerRoutes");
 
 dotenv.config();
 
@@ -13,7 +13,19 @@ app.use(express.json());
 
 app.use("/api/auth",authRoutes);
 
+app.use("/api/planner",plannerRoutes);
+
 const PORT = process.env.PORT || 3000;
+
+
+app.get("/profile", verifyToken, (req, res) => {
+
+    res.json({
+        message: "Protected Route",
+        user: req.user
+    });
+
+});
 
 // Test database connection
 app.get("/", async (req, res) => {
