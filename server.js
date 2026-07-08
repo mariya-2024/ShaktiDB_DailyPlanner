@@ -4,6 +4,8 @@ const pool = require("./config/db");
 const verifyToken = require("./middleware/authMiddleware");
 const authRoutes=require("./routes/authRoutes");
 const plannerRoutes=require("./routes/plannerRoutes");
+const todoRoutes=require("./routes/todoRoutes");
+
 
 dotenv.config();
 
@@ -14,6 +16,8 @@ app.use(express.json());
 app.use("/api/auth",authRoutes);
 
 app.use("/api/planner",plannerRoutes);
+
+app.use("/api/todos",todoRoutes);
 
 const PORT = process.env.PORT || 3000;
 
