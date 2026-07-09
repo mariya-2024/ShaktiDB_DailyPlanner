@@ -6,12 +6,18 @@ const authRoutes=require("./routes/authRoutes");
 const plannerRoutes=require("./routes/plannerRoutes");
 const todoRoutes=require("./routes/todoRoutes");
 
+const cors=require("cors");
+const reflectionRoutes=require("./routes/reflectionRoutes");
+
 
 dotenv.config();
 
 const app = express();
-
 app.use(express.json());
+
+app.use(cors())
+
+app.use("/api/reflections",reflectionRoutes);
 
 app.use("/api/auth",authRoutes);
 
