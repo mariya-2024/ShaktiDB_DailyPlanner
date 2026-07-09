@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DayScript — Todo List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Caveat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <div id="sidebar-mount"></div>
+
+  <main class="main-area">
+    <div class="page-header">
+      <span class="page-eyebrow">the long list</span>
+      <h1 class="page-title">Todo List</h1>
+      <p class="page-sub">Things worth doing eventually — no dates attached.</p>
+    </div>
+
+    <div class="todo-add-row">
+      <input type="text" id="new-todo-input" placeholder="Add something to the list…" />
+      <button class="btn btn-primary" id="add-todo-btn" type="button">Add</button>
+    </div>
+
+    <div class="card">
+      <div class="todo-list" id="todo-list"></div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/todo.js"></script>
+</body>
+</html>

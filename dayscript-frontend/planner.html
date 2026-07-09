@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DayScript — Planner Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Caveat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <div id="sidebar-mount"></div>
+
+  <main class="main-area">
+    <div class="page-header">
+      <span class="page-eyebrow">plan it out</span>
+      <h1 class="page-title">Planner Setup</h1>
+      <p class="page-sub">Pick a day, lay out your schedule, save it once you're happy.</p>
+    </div>
+
+    <div class="date-selector">
+      <select id="sel-month"></select>
+      <select id="sel-day"></select>
+      <select id="sel-year"></select>
+    </div>
+
+    <div class="card">
+      <div class="planner-rows" id="planner-rows"></div>
+      <button class="add-row-btn" id="add-row-btn" type="button">+ Add another row</button>
+      <div class="planner-actions">
+        <button class="btn btn-primary" id="save-planner-btn" type="button">Save schedule</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/dateselect.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>
