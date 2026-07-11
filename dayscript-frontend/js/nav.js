@@ -1,17 +1,15 @@
 // ============================================
-// DayScript — Sidebar nav
-// Injects the sidebar into any page with a
+// DayScript — Top nav bar
+// Injects the nav into any page with a
 // <div id="sidebar-mount"></div>, highlighting
-// the current page.
+// the current page. (id kept as-is so no other
+// files need to change.)
 // ============================================
 function renderSidebar(activePage) {
   const mount = document.getElementById("sidebar-mount");
   if (!mount) return;
 
   const user = Auth.getUser();
-  const initials = user && user.name
-    ? user.name.trim().split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase()
-    : "?";
 
   const links = [
     { key: "planner", href: "planner.html", icon: "\u270E", label: "Planner Setup" },
@@ -21,26 +19,20 @@ function renderSidebar(activePage) {
   ];
 
   mount.innerHTML = `
-    <aside class="sidebar">
-      <div>
-        <p class="sidebar-brand">DayScript<span class="dot">.</span></p>
-        <p class="sidebar-tagline">a quiet page for your day</p>
-      </div>
-      <nav class="sidebar-nav">
+    <header class="topbar">
+      <span class="topbar-brand">DayScript<span class="dot">.</span></span>
+      <nav class="topbar-nav">
         ${links.map(l => `
-          <a class="sidebar-link ${l.key === activePage ? "active" : ""}" href="${l.href}">
+          <a class="topbar-link ${l.key === activePage ? "active" : ""}" href="${l.href}">
             <span class="icon">${l.icon}</span>${l.label}
           </a>
         `).join("")}
       </nav>
-      <div class="sidebar-footer">
-        <div class="sidebar-user">
-          <strong>${user ? escapeHtml(user.name) : "Guest"}</strong>
-          ${user ? escapeHtml(user.email) : ""}
-        </div>
+      <div class="topbar-right">
+        <span class="topbar-user">${user ? escapeHtml(user.name) : "Guest"}</span>
         <button class="logout-btn" id="logout-btn">Log out</button>
       </div>
-    </aside>
+    </header>
   `;
 
   document.getElementById("logout-btn").addEventListener("click", () => Auth.logout());
